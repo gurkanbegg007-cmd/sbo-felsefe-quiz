@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+  />
+  <title>Felsefe Vize Sınavı – Quiz</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --card-soft: #0b1220;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.13);
+      --border: rgba(148, 163, 184, 0.4);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --correct: #22c55e;
+      --wrong: #ef4444;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top, 16px)
+        env(safe-area-inset-right, 16px)
+        env(safe-area-inset-bottom, 16px)
+        env(safe-area-inset-left, 16px);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .app {
+      margin: auto;
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.9)
+      );
+      border-radius: 28px;
+      padding: 16px 14px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(
+        circle at top right,
+        rgba(56, 189, 248, 0.2),
+        transparent 60%
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .app-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-main {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .chip.primary {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      background: rgba(8, 47, 73, 0.95);
+    }
+
+    .stats {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text-main);
+    }
+
+    .sections-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 6px 0 10px;
+      margin-bottom: 4px;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+
+    .section {
+      background: radial-gradient(
+          circle at top left,
+          rgba(37, 99, 235, 0.25),
+          transparent 55%
+        ),
+        var(--card-soft);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 14px 12px 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .q-card.correct {
+      border-color: var(--correct);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.7);
+    }
+
+    .q-card.wrong {
+      border-color: var(--wrong);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7);
+    }
+
+    .q-header {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .q-header span.num {
+      font-weight: 700;
+      margin-right: 4px;
+      color: var(--accent);
+    }
+
+    .q-text {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .q-extra {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .options {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .option-row label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: #38bdf8;
+      transform: scale(1.02);
+    }
+
+    .tf-label {
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .inline-input {
+      width: 140px;
+      max-width: 100%;
+      padding: 5px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+      color: var(--text-main);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .inline-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+    }
+
+    .select-inline {
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+      color: var(--text-main);
+      font-size: 12px;
+      outline: none;
+      max-width: 100%;
+    }
+
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .section-result {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .check-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #020617;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .check-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-small {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        border-radius: 22px;
+        padding: 12px 10px 14px;
+      }
+      .q-text {
+        font-size: 12px;
+      }
+      .options {
+        font-size: 12px;
+      }
+      .subtitle {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="app-inner">
+      <div class="header">
+        <div class="title-block">
+          <div class="app-title">
+            Felsefe Sinava Hazirlik
+          </div>
+
+        </div>
+       
+      </div>
+
+      <div class="sections-nav">
+        <button class="nav-btn active" data-target="sec-mc">
+          A) Çoktan Seçmeli
+        </button>
+        <button class="nav-btn" data-target="sec-tf">
+          B) Doğru / Yanlış
+        </button>
+        <button class="nav-btn" data-target="sec-fill">
+          C) Boşluk Doldurma
+        </button>
+        <button class="nav-btn" data-target="sec-match">
+          D) Eşleştirme
+        </button>
+      </div>
+
+      <!-- A) Çoktan Seçmeli -->
+      <section class="section active" id="sec-mc">
+        <div class="section-title">
+          <span>Test 1</span>
+          <span class="badge-small">20 soru</span>
+        </div>
+
+
+        <!-- SORULAR -->
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">1.</span>Felsefenin genel niteliği aşağıdakilerden hangisiyle daha iyi
+            ifade edilir?
+          </div>
+          <div class="q-text">
+            Aşağıdakilerden hangisi felsefenin karakterine daha uygundur?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc1" value="A" />
+              <span>A) Kesin formüllerle ve deneysel yöntemle çalışan bir bilim dalı olması</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc1" value="B" />
+              <span>B) Sadece günlük pratik sorunlara çözüm üretmesi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc1" value="C" />
+              <span>C) İnsanın varlık, bilgi ve değerler üzerine sorgulayıcı biçimde düşünmesi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc1" value="D" />
+              <span>D) Yalnızca dinî konuları ele alması</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="A">
+          <div class="q-header">
+            <span class="num">2.</span>“İnsan dünyayı, kendini ve yaşamı anlamak için ‘Niçin?’
+            ve ‘Neden?’ sorularını sorar.” ifadesi daha çok hangi alanı tanımlar?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc2" value="A" />
+              <span>A) Felsefe</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc2" value="B" />
+              <span>B) Fizik</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc2" value="C" />
+              <span>C) Tarih</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc2" value="D" />
+              <span>D) Psikoloji</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">3.</span>“Eğitim ne içindir, nasıl olmalıdır, hangi insan tipini
+            yetiştirmelidir?” soruları hangi alanın konusudur?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc3" value="A" />
+              <span>A) Eğitim sosyolojisi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc3" value="B" />
+              <span>B) Eğitim psikolojisi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc3" value="C" />
+              <span>C) Eğitim felsefesi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc3" value="D" />
+              <span>D) Rehberlik</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="B">
+          <div class="q-header">
+            <span class="num">4.</span>Eğitim felsefesinin temel işlevi aşağıdakilerden hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc4" value="A" />
+              <span>A) Sınav sorularını hazırlamak</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc4" value="B" />
+              <span>B) Eğitim programlarına yön veren temel ilke ve değerleri tartışmak</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc4" value="C" />
+              <span>C) Sadece bilişsel gelişimi ölçmek</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc4" value="D" />
+              <span>D) Okulun fiziki yapısını planlamak</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="B">
+          <div class="q-header">
+            <span class="num">5.</span>“Gerçekten var olan nedir? Varlığın temeli nedir?” soruları
+            hangi alanı ilgilendirir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc5" value="A" />
+              <span>A) Epistemoloji</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc5" value="B" />
+              <span>B) Ontoloji</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc5" value="C" />
+              <span>C) Aksiyoloji</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc5" value="D" />
+              <span>D) Mantık</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">6.</span>Aşağıdakilerden hangisi epistemolojiyi en iyi açıklar?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc6" value="A" />
+              <span>A) Değerlerin kaynağını inceler.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc6" value="B" />
+              <span>B) Sanatta güzelliğin ölçütünü tartışır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc6" value="C" />
+              <span>C) Bilginin kaynağı, doğruluğu ve sınırları üzerine düşünür.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc6" value="D" />
+              <span>D) Devlet ve iktidar ilişkilerini ele alır.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="D">
+          <div class="q-header">
+            <span class="num">7.</span>Aksiyoloji aşağıdakilerden hangisini konu edinmez?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc7" value="A" />
+              <span>A) İyi–kötü</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc7" value="B" />
+              <span>B) Güzel–çirkin</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc7" value="C" />
+              <span>C) Doğru–yanlış davranışlar</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc7" value="D" />
+              <span>D) İki sayının toplamı</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="A">
+          <div class="q-header">
+            <span class="num">8.</span>“Doğru düşünmenin ve çıkarım yapmanın kurallarını inceleyen
+            alan” aşağıdakilerden hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc8" value="A" />
+              <span>A) Mantık</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc8" value="B" />
+              <span>B) Ontoloji</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc8" value="C" />
+              <span>C) Epistemoloji</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc8" value="D" />
+              <span>D) Etik</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="D">
+          <div class="q-header">
+            <span class="num">9.</span>“Asıl gerçek olan zihindir; düşünceler ve idealar maddeden
+            daha temeldir.” görüşü hangi akıma aittir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc9" value="A" />
+              <span>A) Materyalizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc9" value="B" />
+              <span>B) Realizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc9" value="C" />
+              <span>C) Pragmatizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc9" value="D" />
+              <span>D) İdealizm</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">10.</span>İdealizme göre aşağıdakilerden hangisi daha uygundur?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc10" value="A" />
+              <span>A) Evrende yalnızca madde vardır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc10" value="B" />
+              <span>B) Ahlak ilkeleri tamamen görecelidir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc10" value="C" />
+              <span>C) Düşünce ve idea, maddeden daha temeldir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc10" value="D" />
+              <span>D) Doğru olan sadece işe yarayan olandır.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="B">
+          <div class="q-header">
+            <span class="num">11.</span>“Evreni açıklamak için madde dışında hiçbir şeye
+            başvurmaya gerek yoktur.” diyen bir düşünür hangi akıma yakındır?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc11" value="A" />
+              <span>A) İdealizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc11" value="B" />
+              <span>B) Materyalizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc11" value="C" />
+              <span>C) Varoluşçuluk</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc11" value="D" />
+              <span>D) Naturalizm</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="A">
+          <div class="q-header">
+            <span class="num">12.</span>Realizmin temel iddiası aşağıdakilerden hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc12" value="A" />
+              <span>A) Dış dünya, zihinden bağımsız bir gerçekliğe sahiptir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc12" value="B" />
+              <span>B) Dış dünya bütünüyle hayal ürünüdür.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc12" value="C" />
+              <span>C) Gerçeklik sadece bireyin duygularına dayanır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc12" value="D" />
+              <span>D) Gerçeklik tamamen Tanrı iradesine göre değişir.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">13.</span>Pragmatizme göre bir düşüncenin "doğru" sayılması için
+            temel ölçüt aşağıdakilerden hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc13" value="A" />
+              <span>A) Gelenekle uyumlu olması</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc13" value="B" />
+              <span>B) Çoğunluğun onaylaması</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc13" value="C" />
+              <span>C) Uygulamada işe yarar sonuçlar vermesi</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc13" value="D" />
+              <span>D) Hukuka aykırı olmaması</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="A">
+          <div class="q-header">
+            <span class="num">14.</span>“İnsan, yaptığı özgür seçimlerle kim olacağını belirler.”
+            düşüncesi hangi akımla daha çok ilişkilidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc14" value="A" />
+              <span>A) Varoluşçuluk</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc14" value="B" />
+              <span>B) Realizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc14" value="C" />
+              <span>C) Modernizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc14" value="D" />
+              <span>D) Liberalizm</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="D">
+          <div class="q-header">
+            <span class="num">15.</span>Liberal eğitim anlayışında aşağıdakilerden hangisi daha az
+            vurgulanır?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc15" value="A" />
+              <span>A) Bireysel özgürlük</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc15" value="B" />
+              <span>B) Seçmeli ders ve tercih hakkı</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc15" value="C" />
+              <span>C) Özgür düşünce ortamı</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc15" value="D" />
+              <span>D) Tek tip ve katı müfredat</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">16.</span>Naturalist (doğalcı) eğitim anlayışına göre hangisi daha
+            doğrudur?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc16" value="A" />
+              <span>A) Çocuk sıkı kurallarla kalıba sokulmalıdır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc16" value="B" />
+              <span>B) Eğitim, çocuğun doğal gelişimine bakılmadan standart olmalıdır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc16" value="C" />
+              <span>C) Çocuğun merakı ve doğallığı desteklenmelidir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc16" value="D" />
+              <span>D) Öğretmen her şeyi doğrudan anlatmalıdır.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="A">
+          <div class="q-header">
+            <span class="num">17.</span>Modernizmle en çok bağdaşan özellik hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc17" value="A" />
+              <span>A) Bilgi ve bilimin ilerlemeye katkı sağlayacağı inancı</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc17" value="B" />
+              <span>B) Tüm gerçekliğin bireysel yoruma göre değiştiği iddiası</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc17" value="C" />
+              <span>C) Hiçbir ölçüt kabul etmeme</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc17" value="D" />
+              <span>D) Tamamen geleneksel otoriteye bağlılık</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="C">
+          <div class="q-header">
+            <span class="num">18.</span>Postmodern bakış açısında aşağıdakilerden hangisi daha
+            baskındır?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc18" value="A" />
+              <span>A) Herkes için değişmez tek bir hakikat vardır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc18" value="B" />
+              <span>B) Bilim tüm sorulara kesin cevap verir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc18" value="C" />
+              <span>C) Anlam ve gerçeklik, dil ve kültüre göre değişebilir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc18" value="D" />
+              <span>D) Eğitimde tek yöntem yeterlidir.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="B">
+          <div class="q-header">
+            <span class="num">19.</span>Felsefe–eğitim ilişkisini en iyi anlatan ifade hangisidir?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc19" value="A" />
+              <span>A) Eğitim felsefeden bağımsızdır, tamamen pratiktir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc19" value="B" />
+              <span>B) Felsefe, eğitime hedef ve ilke düzeyinde yön verir.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc19" value="C" />
+              <span>C) Eğitim yalnızca teknik bilgi aktarımıdır.</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc19" value="D" />
+              <span>D) Felsefe eğitimde gereksiz bir teoridir.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="mc" data-correct="B">
+          <div class="q-header">
+            <span class="num">20.</span>“Okul, yaşamın kendisidir; öğrenciler sorun çözerek,
+            deneyerek öğrenmelidir.” diyen bir eğitimci hangi akıma daha yakındır?
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <input type="radio" name="mc20" value="A" />
+              <span>A) Materyalizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc20" value="B" />
+              <span>B) Pragmatizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc20" value="C" />
+              <span>C) İdealizm</span>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="mc20" value="D" />
+              <span>D) Realizm</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <div class="section-result" id="res-mc">
+           Degerlendirince tesi yanlış ve dogru yazacak
+          </div>
+          <button class="check-btn" data-check="mc">
+            Kontrol
+            <span>▶</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- B) Doğru / Yanlış -->
+      <section class="section" id="sec-tf">
+        <div class="section-title">
+          <span>B) Doğru / Yanlış Soruları</span>
+          <span class="badge-small">10 madde</span>
+        </div>
+        <div class="section-subtitle">
+          Her ifadeyi okuyup yanına <strong>D</strong> (doğru) veya <strong>Y</strong> (yanlış)
+          işaretle.
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">1.</span> Ontoloji, varlığın ne olduğu ve neye “var” diyeceğimiz
+            sorusuyla ilgilenir.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf1" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf1" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="Y">
+          <div class="q-text">
+            <span class="num">2.</span> Epistemoloji, yalnızca dinî bilgiyi inceleyen felsefe
+            alanıdır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf2" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf2" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">3.</span> Aksiyoloji, değerler felsefesidir; etik ve estetik bunun
+            içinde yer alır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf3" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf3" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">4.</span> Mantık, düşünmenin tutarlı ve geçerli olup olmadığını
+            inceleyen alandır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf4" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf4" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="Y">
+          <div class="q-text">
+            <span class="num">5.</span> Materyalizm, gerçekliği yalnızca zihinsel (ide) düzeyde
+            açıklamaya çalışır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf5" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf5" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">6.</span> Realizme göre dış dünya, insandan bağımsız nesnel bir
+            gerçekliğe sahiptir.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf6" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf6" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="Y">
+          <div class="q-text">
+            <span class="num">7.</span> Pragmatizme göre bir düşüncenin doğruluğu pratik
+            sonuçlarından bağımsızdır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf7" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf7" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">8.</span> Varoluşçuluk, özgürlük ve sorumluluk kavramlarını merkeze
+            alır.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf8" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf8" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="D">
+          <div class="q-text">
+            <span class="num">9.</span> Liberalizm, bireysel hak ve özgürlükleri önemser.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf9" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf9" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="tf" data-correct="Y">
+          <div class="q-text">
+            <span class="num">10.</span> Postmodernizm, tek ve mutlak bir hakikati savunur.
+          </div>
+          <div class="options">
+            <label class="option-row">
+              <span class="tf-label">D</span>
+              <input type="radio" name="tf10" value="D" />
+            </label>
+            <label class="option-row">
+              <span class="tf-label">Y</span>
+              <input type="radio" name="tf10" value="Y" />
+            </label>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <div class="section-result" id="res-tf">
+Degerlendirince tesi yanlış ve dogru yazacak
+          </div>
+          <button class="check-btn" data-check="tf">
+            Kontrol Et
+            <span>▶</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- C) Boşluk doldurma -->
+      <section class="section" id="sec-fill">
+        <div class="section-title">
+          <span>C) Boşluk Doldurma Soruları</span>
+          <span class="badge-small">15 madde</span>
+        </div>
+        <div class="section-subtitle">
+          Parantezdeki kavramlardan uygun olanı boşluğa yaz:
+          <br />
+          <small>
+            (felsefe, eğitim felsefesi, ontoloji, epistemoloji, aksiyoloji, mantık,
+            idealizm, materyalizm, realizm, pragmatizm, varoluşçuluk, liberalizm,
+            naturalizm, modernizm, postmodernizm)
+          </small>
+        </div>
+
+        <!-- Her input'a data-answer giriyoruz küçük harfle -->
+        <div class="q-card" data-type="fill" data-answer="felsefe">
+          <div class="q-text">
+            <span class="num">1.</span> İnsanın varlık, bilgi, değer gibi konuları sorgulayıcı
+            biçimde düşünmesine genel olarak
+            <input class="inline-input" placeholder="kavram" />
+            denir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="eğitim felsefesi">
+          <div class="q-text">
+            <span class="num">2.</span> “Eğitim ne içindir, nasıl olmalıdır, nasıl bir insan
+            yetiştirmelidir?” sorularına cevap arayan alan
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="ontoloji">
+          <div class="q-text">
+            <span class="num">3.</span> “Gerçekten var olan nedir?” sorusu
+            <input class="inline-input" placeholder="kavram" />
+            alanına girer.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="epistemoloji">
+          <div class="q-text">
+            <span class="num">4.</span> “Doğru bilginin kaynağı nedir, duyular güvenilir mi?” gibi
+            sorular
+            <input class="inline-input" placeholder="kavram" />
+            ile ilgilidir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="aksiyoloji">
+          <div class="q-text">
+            <span class="num">5.</span> İyi–kötü, doğru–yanlış, güzel–çirkin gibi değer
+            sorunlarını inceleyen alana
+            <input class="inline-input" placeholder="kavram" />
+            denir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="mantık">
+          <div class="q-text">
+            <span class="num">6.</span> Doğru düşünmenin kurallarını ortaya koyan alan
+            <input class="inline-input" placeholder="kavram" />
+            ’tır.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="idealizm">
+          <div class="q-text">
+            <span class="num">7.</span> Asıl gerçekliğin düşünce ve idealar dünyası olduğunu
+            savunan görüşe
+            <input class="inline-input" placeholder="kavram" />
+            denir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="materyalizm">
+          <div class="q-text">
+            <span class="num">8.</span> Gerçekliği sadece maddeye dayandıran, zihni de maddenin
+            ürünü sayan akım
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="realizm">
+          <div class="q-text">
+            <span class="num">9.</span> Dış dünyanın insandan bağımsız nesnel bir gerçekliğe
+            sahip olduğunu savunan görüş
+            <input class="inline-input" placeholder="kavram" />
+            olarak bilinir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="pragmatizm">
+          <div class="q-text">
+            <span class="num">10.</span> “Doğru olan, pratikte işe yarayan şeydir.” diyen akım
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="varoluşçuluk">
+          <div class="q-text">
+            <span class="num">11.</span> İnsanın yaptığı seçimlerle kendini kurduğunu savunan; özgürlük
+            ve sorumluluğu öne çıkaran akım
+            <input class="inline-input" placeholder="kavram" />
+            olarak adlandırılır.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="liberalizm">
+          <div class="q-text">
+            <span class="num">12.</span> Bireysel özgürlük, haklar ve sınırlı devlet anlayışını
+            vurgulayan düşünce
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="naturalizm">
+          <div class="q-text">
+            <span class="num">13.</span> Çocuğun doğal gelişim sürecini merkeze alan, doğayla uyumlu
+            eğitimi savunan yaklaşım
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="modernizm">
+          <div class="q-text">
+            <span class="num">14.</span> Bilim ve akla dayanarak ilerleme, düzen ve standartlaşmaya
+            inanan düşünce çizgisi
+            <input class="inline-input" placeholder="kavram" />
+            olarak adlandırılır.
+          </div>
+        </div>
+
+        <div class="q-card" data-type="fill" data-answer="postmodernizm">
+          <div class="q-text">
+            <span class="num">15.</span> Tek ve mutlak hakikat fikrine karşı çıkan; anlamın kültüre
+            ve bakış açısına göre değişebileceğini savunan yaklaşım ise
+            <input class="inline-input" placeholder="kavram" />
+            ’dir.
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <div class="section-result" id="res-fill">
+Degerlendirince tesi yanlış ve dogru yazacak
+          </div>
+          <button class="check-btn" data-check="fill">
+             Kontrol Et
+            <span>▶</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- D) Eşleştirme -->
+      <section class="section" id="sec-match">
+        <div class="section-title">
+          <span>D) Eşleştirme Soruları</span>
+          <span class="badge-small">3 set</span>
+        </div>
+        <div class="section-subtitle">
+          Her ifade için açılır listeden en uygun kavramı seç.
+        </div>
+
+        <!-- Set 1: Alanlar -->
+        <div class="q-card" data-type="match" data-set="1">
+          <div class="q-header">
+            <span class="num">1.</span> Alan – Tanım eşleştirme
+          </div>
+          <div class="q-extra">
+            Alanlar: Ontoloji, Epistemoloji, Aksiyoloji, Mantık
+          </div>
+          <div class="options">
+            <div class="option-row">
+              <span>Varlığın ne olduğu, neye “var” diyeceğimiz</span>
+              <select class="select-inline" data-answer="ontoloji">
+                <option value="">Seç</option>
+                <option>ontoloji</option>
+                <option>epistemoloji</option>
+                <option>aksiyoloji</option>
+                <option>mantık</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>Bilginin kaynağı, doğruluğu ve sınırları</span>
+              <select class="select-inline" data-answer="epistemoloji">
+                <option value="">Seç</option>
+                <option>ontoloji</option>
+                <option>epistemoloji</option>
+                <option>aksiyoloji</option>
+                <option>mantık</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>İyi–kötü, doğru–yanlış, güzel–çirkin</span>
+              <select class="select-inline" data-answer="aksiyoloji">
+                <option value="">Seç</option>
+                <option>ontoloji</option>
+                <option>epistemoloji</option>
+                <option>aksiyoloji</option>
+                <option>mantık</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>Doğru düşünme ve akıl yürütme kuralları</span>
+              <select class="select-inline" data-answer="mantık">
+                <option value="">Seç</option>
+                <option>ontoloji</option>
+                <option>epistemoloji</option>
+                <option>aksiyoloji</option>
+                <option>mantık</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set 2: Akımlar -->
+        <div class="q-card" data-type="match" data-set="2">
+          <div class="q-header">
+            <span class="num">2.</span> Akım – Kısa ifade eşleştirme
+          </div>
+          <div class="q-extra">
+            Akımlar: İdealizm, Materyalizm, Realizm, Pragmatizm, Varoluşçuluk
+          </div>
+          <div class="options">
+            <div class="option-row">
+              <span>Asıl gerçek olan maddedir.</span>
+              <select class="select-inline" data-answer="materyalizm">
+                <option value="">Seç</option>
+                <option>idealizm</option>
+                <option>materyalizm</option>
+                <option>realizm</option>
+                <option>pragmatizm</option>
+                <option>varoluşçuluk</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>Asıl gerçek olan düşünce, ideadır.</span>
+              <select class="select-inline" data-answer="idealizm">
+                <option value="">Seç</option>
+                <option>idealizm</option>
+                <option>materyalizm</option>
+                <option>realizm</option>
+                <option>pragmatizm</option>
+                <option>varoluşçuluk</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>Doğru, pratikte işe yarayan şeydir.</span>
+              <select class="select-inline" data-answer="pragmatizm">
+                <option value="">Seç</option>
+                <option>idealizm</option>
+                <option>materyalizm</option>
+                <option>realizm</option>
+                <option>pragmatizm</option>
+                <option>varoluşçuluk</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>Dış dünya, zihinden bağımsız şekilde vardır.</span>
+              <select class="select-inline" data-answer="realizm">
+                <option value="">Seç</option>
+                <option>idealizm</option>
+                <option>materyalizm</option>
+                <option>realizm</option>
+                <option>pragmatizm</option>
+                <option>varoluşçuluk</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>İnsan, özgür seçimleriyle kimliğini kurar.</span>
+              <select class="select-inline" data-answer="varoluşçuluk">
+                <option value="">Seç</option>
+                <option>idealizm</option>
+                <option>materyalizm</option>
+                <option>realizm</option>
+                <option>pragmatizm</option>
+                <option>varoluşçuluk</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set 3: Yaklaşımlar -->
+        <div class="q-card" data-type="match" data-set="3">
+          <div class="q-header">
+            <span class="num">3.</span> Yaklaşım – Cümle eşleştirme
+          </div>
+          <div class="q-extra">
+            Yaklaşımlar: Naturalizm, Pragmatizm, Modernizm, Postmodernizm
+          </div>
+          <div class="options">
+            <div class="option-row">
+              <span>“Çocuk merak ettiği şeyi kurcalayarak öğrenir; öğretmen ortamı hazırlar.”</span>
+              <select class="select-inline" data-answer="naturalizm">
+                <option value="">Seç</option>
+                <option>naturalizm</option>
+                <option>pragmatizm</option>
+                <option>modernizm</option>
+                <option>postmodernizm</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>“Okul, yaşamın küçük bir modeli gibi olmalı; deney ve problem çözme önemli.”</span>
+              <select class="select-inline" data-answer="pragmatizm">
+                <option value="">Seç</option>
+                <option>naturalizm</option>
+                <option>pragmatizm</option>
+                <option>modernizm</option>
+                <option>postmodernizm</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>“Bilimsel yöntem ve planlı ilerleme, güvenilir rehberlerdir.”</span>
+              <select class="select-inline" data-answer="modernizm">
+                <option value="">Seç</option>
+                <option>naturalizm</option>
+                <option>pragmatizm</option>
+                <option>modernizm</option>
+                <option>postmodernizm</option>
+              </select>
+            </div>
+            <div class="option-row">
+              <span>“Tek ve evrensel bir hakikatten çok, farklı bakışlara yer vermek gerekir.”</span>
+              <select class="select-inline" data-answer="postmodernizm">
+                <option value="">Seç</option>
+                <option>naturalizm</option>
+                <option>pragmatizm</option>
+                <option>modernizm</option>
+                <option>postmodernizm</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <div class="section-result" id="res-match">
+Degerlendirince tesi yanlış ve dogru yazacak
+          </div>
+          <button class="check-btn" data-check="match">
+             Kontrol Et
+            <span>▶</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Sekme geçişleri
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Trim + normalize (küçük harf, Türkçe karakter kabul)
+    function norm(str) {
+      return (str || "")
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    // Çoktan seçmeli kontrol
+    function checkMC() {
+      const cards = document.querySelectorAll('#sec-mc .q-card[data-type="mc"]');
+      let correct = 0;
+      let total = cards.length;
+
+      cards.forEach((card, index) => {
+        card.classList.remove("correct", "wrong");
+        const correctOpt = card.getAttribute("data-correct");
+        const name = "mc" + (index + 1);
+        const checked = document.querySelector(
+          'input[name="' + name + '"]:checked'
+        );
+        if (checked && checked.value === correctOpt) {
+          correct++;
+          card.classList.add("correct");
+        } else if (checked) {
+          card.classList.add("wrong");
+        }
+      });
+
+      const res = document.getElementById("res-mc");
+      res.textContent = `Doğru sayısı: ${correct} / ${total}`;
+    }
+
+    // Doğru / Yanlış kontrol
+    function checkTF() {
+      const cards = document.querySelectorAll('#sec-tf .q-card[data-type="tf"]');
+      let correct = 0;
+      const total = cards.length;
+
+      cards.forEach((card, idx) => {
+        card.classList.remove("correct", "wrong");
+        const ans = card.getAttribute("data-correct");
+        const name = "tf" + (idx + 1);
+        const checked = document.querySelector(
+          'input[name="' + name + '"]:checked'
+        );
+        if (checked && checked.value === ans) {
+          correct++;
+          card.classList.add("correct");
+        } else if (checked) {
+          card.classList.add("wrong");
+        }
+      });
+
+      document.getElementById("res-tf").textContent =
+        "Doğru sayısı: " + correct + " / " + total;
+    }
+
+    // Boşluk doldurma kontrol
+    function checkFill() {
+      const cards = document.querySelectorAll(
+        '#sec-fill .q-card[data-type="fill"]'
+      );
+      let correct = 0;
+      const total = cards.length;
+
+      cards.forEach((card) => {
+        card.classList.remove("correct", "wrong");
+        const ans = norm(card.getAttribute("data-answer"));
+        const input = card.querySelector("input.inline-input");
+        const val = norm(input.value);
+
+        if (val && val === ans) {
+          correct++;
+          card.classList.add("correct");
+        } else if (val) {
+          card.classList.add("wrong");
+        }
+      });
+
+      document.getElementById("res-fill").textContent =
+        "Doğru sayısı: " + correct + " / " + total;
+    }
+
+    // Eşleştirme kontrol
+    function checkMatch() {
+      const cards = document.querySelectorAll(
+        '#sec-match .q-card[data-type="match"]'
+      );
+      let correct = 0;
+      let total = 0;
+
+      cards.forEach((card) => {
+        card.classList.remove("correct", "wrong");
+        const selects = card.querySelectorAll("select.select-inline");
+        let localCorrect = 0;
+        let localTotal = selects.length;
+        selects.forEach((sel) => {
+          const ans = norm(sel.getAttribute("data-answer"));
+          const val = norm(sel.value);
+          if (val && val === ans) {
+            localCorrect++;
+          }
+        });
+        total += localTotal;
+        correct += localCorrect;
+
+        if (localCorrect === localTotal) {
+          card.classList.add("correct");
+        } else if (localCorrect > 0) {
+          card.classList.add("wrong");
+        }
+      });
+
+      document.getElementById("res-match").textContent =
+        "Doğru eşleştirme sayısı: " + correct + " / " + total;
+    }
+
+    document.querySelectorAll(".check-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-check");
+        if (type === "mc") checkMC();
+        else if (type === "tf") checkTF();
+        else if (type === "fill") checkFill();
+        else if (type === "match") checkMatch();
+      });
+    });
+  </script>
+
+</body>
+</html>
